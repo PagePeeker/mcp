@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.pagepeeker/screenshots",
+  "title": "PagePeeker",
+  "description": "Website screenshots for AI agents: any URL, window or full page, the image returned to the model.",
+  "version": "1.0.0",
+  "websiteUrl": "https://pagepeeker.com/docs/v3/mcp/",
+  "icons": [
+    {
+      "src": "https://pagepeeker.com/img/mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.pagepeeker.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your PagePeeker API key, from https://my.pagepeeker.com/api-keys/ (the Free plan has 500 renders a month).",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Your PagePeeker API key",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "pp_..."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

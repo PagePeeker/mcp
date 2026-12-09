@@ -1,0 +1,98 @@
+# PagePeeker MCP server
+
+Website screenshots for AI agents. PagePeeker's hosted MCP server renders any URL in Chrome and returns the image to the model,
+so Claude Code, Cursor, VS Code and other MCP clients can see a web page: the browser window or the whole page, any size.
+
+- **Endpoint:** `https://api.pagepeeker.com/mcp` (Streamable HTTP)
+- **Authentication:** your PagePeeker API key, in the header `Authorization: Bearer YOUR_API_KEY`
+- **Registry:** [`com.pagepeeker/screenshots`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.pagepeeker/screenshots)
+  in the official MCP registry
+- **Docs:** https://pagepeeker.com/docs/v3/mcp/
+
+It's a hosted service: there is nothing to install or run, and this repository holds only its description and the settings below.
+
+## Get an API key
+
+[Sign up](https://pagepeeker.com/signup/) and make a key on the [API keys](https://my.pagepeeker.com/api-keys/) page of your
+account. The Free plan has 500 renders a month and every feature.
+
+## Connect your client
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http pagepeeker https://api.pagepeeker.com/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+**Cursor** (`~/.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "pagepeeker": {
+      "url": "https://api.pagepeeker.com/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`, which asks for the key once)
+
+```json
+{
+  "servers": {
+    "pagepeeker": {
+      "type": "http",
+      "url": "https://api.pagepeeker.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:pagepeeker-key}" }
+    }
+  },
+  "inputs": [
+    { "type": "promptString", "id": "pagepeeker-key", "description": "PagePeeker API key", "password": true }
+  ]
+}
+```
+
+Any other client that connects to a remote MCP server with a header takes the same two things: the URL, and
+`Authorization: Bearer YOUR_API_KEY`. Connectors that sign in instead of taking a key, as in claude.ai and ChatGPT, are not
+supported yet.
+
+## Tools
+
+| Tool | What it does |
+|------|--------------|
+| `take_screenshot` | Renders a URL and returns the image, with the page's title, description, final URL and HTTP status. Options: window size, full page, JPEG, PNG or WebP, quality, resizing to a thumbnail, 2x and 3x scale, waiting for the page or a CSS selector, blocking cookie banners and ads, dark mode, user agent, language, a fresh render instead of the cache. A render not done in 45 seconds comes back queued, with its id. |
+| `get_screenshot` | Waits up to 45 seconds for a queued screenshot, by its id. |
+| `get_usage` | Your billing period, the renders used and your limits. |
+
+Every option is described in the [API's docs](https://pagepeeker.com/docs/v3/options/).
+
+## Ask for it
+
+Agents pick the tool and its options from what you ask. For example:
+
+- "Take a screenshot of pagepeeker.com and tell me what the first screen says."
+- "How does example.com look on a phone in dark mode?"
+- "Compare the pricing pages of these three sites."
+
+## What a call costs
+
+The same as PagePeeker's API: a new render counts as one render of your plan, a screenshot answered from the cache costs nothing,
+and so does a render that fails. Listing the tools needs no key. A refused call (no key, a wrong option, no renders left) comes
+back as the tool's error, with the reason, so the agent can tell you what to fix. Plans: https://pagepeeker.com/pricing/
+
+## Limits
+
+The model gets the image itself up to 8,000 pixels a side and 3.75 MB; a larger one comes as its URL. Models shrink tall images
+until the text can't be read, so for a long page, ask for the window or a height.
+
+## Support
+
+https://pagepeeker.com/contact/: a person answers every message.
+
+## License
+
+The files in this repository are under the MIT license. The PagePeeker service has its own
+[terms](https://pagepeeker.com/terms/).
