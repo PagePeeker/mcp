@@ -5,7 +5,7 @@ so Claude Code, Cursor, VS Code and other MCP clients can see a web page: the br
 
 - **Endpoint:** `https://api.pagepeeker.com/mcp` (Streamable HTTP)
 - **Authentication:** your PagePeeker API key, in the header `Authorization: Bearer YOUR_API_KEY`
-- **Registry:** [`com.pagepeeker/screenshots`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.pagepeeker/screenshots)
+- **Registry:** [`com.pagepeeker/screenshots`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.pagepeeker/screenshots&version=latest)
   in the official MCP registry
 - **Docs:** https://pagepeeker.com/docs/v3/mcp/
 
