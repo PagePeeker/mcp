@@ -3,7 +3,11 @@
   "name": "com.pagepeeker/screenshots",
   "title": "PagePeeker",
   "description": "Website screenshots for AI agents: any URL, window or full page, the image returned to the model.",
-  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/PagePeeker/mcp",
+    "source": "github"
+  },
+  "version": "1.0.1",
   "websiteUrl": "https://pagepeeker.com/docs/v3/mcp/",
   "icons": [
     {
