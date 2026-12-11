@@ -7,7 +7,7 @@
     "url": "https://github.com/PagePeeker/mcp",
     "source": "github"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://pagepeeker.com/docs/v3/mcp/",
   "icons": [
     {
@@ -23,8 +23,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Your PagePeeker API key, from https://my.pagepeeker.com/api-keys/ (the Free plan has 500 renders a month).",
-          "isRequired": true,
+          "description": "Your PagePeeker API key, from https://my.pagepeeker.com/api-keys/ (the Free plan has 500 renders a month). Optional: clients that support OAuth can sign in instead.",
+          "isRequired": false,
           "isSecret": true,
           "value": "Bearer {api_key}",
           "variables": {

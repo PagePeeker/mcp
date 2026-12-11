@@ -1,22 +1,36 @@
 # PagePeeker MCP server
 
 Website screenshots for AI agents. PagePeeker's hosted MCP server renders any URL in Chrome and returns the image to the model,
-so Claude Code, Cursor, VS Code and other MCP clients can see a web page: the browser window or the whole page, any size.
+so Claude, ChatGPT, Claude Code, Cursor, VS Code and other MCP clients can see a web page: the browser window or the whole page, any size.
 
 - **Endpoint:** `https://api.pagepeeker.com/mcp` (Streamable HTTP)
-- **Authentication:** your PagePeeker API key, in the header `Authorization: Bearer YOUR_API_KEY`
+- **Authentication:** sign in with OAuth (Claude, ChatGPT, Claude Code), or your PagePeeker API key in the header
+  `Authorization: Bearer YOUR_API_KEY`
 - **Registry:** [`com.pagepeeker/screenshots`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.pagepeeker/screenshots&version=latest)
   in the official MCP registry
 - **Docs:** https://pagepeeker.com/docs/v3/mcp/
 
 It's a hosted service: there is nothing to install or run, and this repository holds only its description and the settings below.
 
+## Sign in from Claude or ChatGPT
+
+In Claude or ChatGPT, add a custom connector with `https://api.pagepeeker.com/mcp`. Connecting opens PagePeeker: sign in (or
+[sign up](https://pagepeeker.com/signup/)), check the app's name, and press Allow. Claude Code signs in the same way when you add
+the server without a key:
+
+```bash
+claude mcp add --transport http pagepeeker https://api.pagepeeker.com/mcp
+```
+
+then `/mcp`. The connection is listed on the [API keys](https://my.pagepeeker.com/api-keys/) page of your account, where you can
+disconnect it.
+
 ## Get an API key
 
 [Sign up](https://pagepeeker.com/signup/) and make a key on the [API keys](https://my.pagepeeker.com/api-keys/) page of your
 account. The Free plan has 500 renders a month and every feature.
 
-## Connect your client
+## Connect with an API key
 
 **Claude Code**
 
@@ -56,8 +70,7 @@ claude mcp add --transport http pagepeeker https://api.pagepeeker.com/mcp \
 ```
 
 Any other client that connects to a remote MCP server with a header takes the same two things: the URL, and
-`Authorization: Bearer YOUR_API_KEY`. Connectors that sign in instead of taking a key, as in claude.ai and ChatGPT, are not
-supported yet.
+`Authorization: Bearer YOUR_API_KEY`.
 
 ## Tools
 
@@ -80,8 +93,8 @@ Agents pick the tool and its options from what you ask. For example:
 ## What a call costs
 
 The same as PagePeeker's API: a new render counts as one render of your plan, a screenshot answered from the cache costs nothing,
-and so does a render that fails. Listing the tools needs no key. A refused call (no key, a wrong option, no renders left) comes
-back as the tool's error, with the reason, so the agent can tell you what to fix. Plans: https://pagepeeker.com/pricing/
+and so does a render that fails. Listing the tools needs no key; calling one without a key or a connection asks the client to sign
+in. A refused call (a wrong option, no renders left) comes back as the tool's error, with the reason, so the agent can tell you what to fix. Plans: https://pagepeeker.com/pricing/
 
 ## Limits
 
