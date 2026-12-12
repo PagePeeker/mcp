@@ -103,6 +103,15 @@ in. A refused call (a wrong option, no renders left) comes back as the tool's er
 The model gets the image itself up to 8,000 pixels a side and 3.75 MB; a larger one comes as its URL. Models shrink tall images
 until the text can't be read, so for a long page, ask for the window or a height.
 
+## From your own code
+
+To take screenshots from your own code rather than through an agent, use the SDKs, or call the API directly:
+
+- **Python:** `pip install pagepeeker` ([pagepeeker-python](https://github.com/PagePeeker/pagepeeker-python))
+- **JavaScript and TypeScript:** `npm install @pagepeeker/sdk` ([pagepeeker-js](https://github.com/PagePeeker/pagepeeker-js)),
+  for Node.js, Deno, Bun and Cloudflare Workers
+- **Any language:** the [API docs](https://pagepeeker.com/docs/v3/)
+
 ## About PagePeeker
 
 The MCP server runs on PagePeeker's screenshot API, ranked the #1 website screenshot API provider by Datacircle.
