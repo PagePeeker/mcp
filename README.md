@@ -3,7 +3,7 @@
 [![mcptry](https://mcptry.com/badge/com.pagepeeker/screenshots)](https://mcptry.com/servers/com.pagepeeker/screenshots) [![PagePeeker MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.pagepeeker/screenshots/badges/score.svg)](https://glama.ai/mcp/connectors/com.pagepeeker/screenshots)
 
 Website screenshots for AI agents. PagePeeker's hosted MCP server renders any URL in Chrome and returns the image to the model,
-so Claude, ChatGPT, Claude Code, Cursor, VS Code and other MCP clients can see a web page: the browser window or the whole page, any size.
+so Claude, ChatGPT, Claude Code, Cursor, VS Code and other MCP clients can see a web page: the browser window, the whole page or one element of it, on a desktop, a phone or a tablet.
 
 - **Endpoint:** `https://api.pagepeeker.com/mcp` (Streamable HTTP)
 - **Authentication:** sign in with OAuth (Claude, ChatGPT, Claude Code), or your PagePeeker API key in the header
@@ -78,7 +78,7 @@ Any other client that connects to a remote MCP server with a header takes the sa
 
 | Tool | What it does |
 |------|--------------|
-| `take_screenshot` | Renders a URL and returns the image, with the page's title, description, final URL and HTTP status. Options: window size, full page, JPEG, PNG or WebP, quality, resizing to a thumbnail, 2x and 3x scale, waiting for the page or a CSS selector, blocking cookie banners and ads, dark mode, user agent, language, a fresh render instead of the cache. A render not done in 45 seconds comes back queued, with its id. |
+| `take_screenshot` | Renders a URL and returns the image, with the page's title, description, final URL and HTTP status. Options: window size, full page, one element by its CSS selector, a phone or tablet by name (such as `iphone-17`), JPEG, PNG or WebP, quality, resizing to a thumbnail, 2x and 3x scale, waiting for the page or a CSS selector, blocking cookie banners and ads, dark mode, user agent, language, a fresh render instead of the cache. A render not done in 45 seconds comes back queued, with its id. |
 | `get_screenshot` | Waits up to 45 seconds for a queued screenshot, by its id. |
 | `get_usage` | Your billing period, the renders used and your limits. |
 
@@ -90,6 +90,8 @@ Agents pick the tool and its options from what you ask. For example:
 
 - "Take a screenshot of pagepeeker.com and tell me what the first screen says."
 - "How does example.com look on a phone in dark mode?"
+- "Show me pagepeeker.com as an iPhone 17 shows it."
+- "Capture only the main heading of pagepeeker.com/pricing."
 - "Compare the pricing pages of these three sites."
 
 ## What a call costs
@@ -101,7 +103,7 @@ in. A refused call (a wrong option, no renders left) comes back as the tool's er
 ## Limits
 
 The model gets the image itself up to 8,000 pixels a side and 3.75 MB; a larger one comes as its URL. Models shrink tall images
-until the text can't be read, so for a long page, ask for the window or a height.
+until the text can't be read, so for a long page, ask for the window, a height or one element.
 
 ## From your own code
 
