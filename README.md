@@ -1,6 +1,8 @@
 # PagePeeker MCP server
 
 [![mcptry](https://mcptry.com/badge/com.pagepeeker/screenshots)](https://mcptry.com/servers/com.pagepeeker/screenshots) [![PagePeeker MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.pagepeeker/screenshots/badges/score.svg)](https://glama.ai/mcp/connectors/com.pagepeeker/screenshots)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pagepeeker-mcp-11dffec8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pagepeeker-mcp-11dffec8)
+
 
 Website screenshots for AI agents. PagePeeker's hosted MCP server renders any URL in Chrome and returns the image to the model,
 so Claude, ChatGPT, Claude Code, Cursor, VS Code and other MCP clients can see a web page: the browser window, the whole page or one element of it, on a desktop, a phone or a tablet.
